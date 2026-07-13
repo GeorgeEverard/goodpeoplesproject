@@ -4,167 +4,200 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Good People's Project</title>
-<meta name="description" content="Five scriptures, one transparent standard. Edited editions of the Quran, Gospels, Torah, Bhagavad Gita, and Buddhist texts for the Good People of every faith — and none.">
+<meta name="description" content="Five scriptures, one editing standard applied equally by Claude AI. Free, no sign-up, no copyright.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Lora:ital,wght@0,400;1,400&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Lora:ital,wght@0,400;0,600;1,400&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
     margin: 0;
     background: #fff;
     color: #2B2620;
     font-family: 'Lora', serif;
     font-size: 17px;
-    line-height: 1.7;
+    line-height: 1.75;
     -webkit-font-smoothing: antialiased;
   }
-  .wrap {
-    max-width: 620px;
-    margin: 0 auto;
-    padding: 0 28px;
-    text-align: center;
-  }
-  .mark {
-    font-family: 'Spectral', serif;
-    font-weight: 600;
-    font-size: 12px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: #A89968;
-    margin-bottom: 16px;
-    padding-top: 72px;
-    display: block;
-  }
+  .wrap { max-width: 660px; margin: 0 auto; padding: 0 28px 72px; }
+  .site-header { text-align: center; padding: 48px 0 0; }
+  .logo { width: 82px; height: auto; margin-bottom: 16px; }
   h1 {
     font-family: 'Source Serif 4', serif;
     font-weight: 700;
-    font-size: clamp(2.2rem, 5vw, 3.2rem);
-    line-height: 1.15;
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    line-height: 1.12;
     color: #1A3A6E;
     margin: 0 0 18px;
   }
-  .subtitle {
+  .header-standfirst {
     font-style: italic;
-    color: #4A4338;
-    font-size: 1.1rem;
-    margin: 0 0 48px;
+    font-weight: 600;
+    color: #1A3A6E;
+    font-size: 1.08rem;
+    margin: 0 0 10px;
+    line-height: 1.6;
   }
-  .rule {
-    border: none;
-    height: 1px;
-    background: rgba(168,153,104,0.35);
-    margin: 48px 0;
-  }
-  .intro {
-    color: #4A4338;
-    margin-bottom: 40px;
+  .header-free { font-style: italic; color: #4A4338; font-size: 0.97rem; margin: 0 0 18px; }
+  .pull {
+    font-style: italic;
     font-size: 1.05rem;
-  }
-  .cards {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    margin-bottom: 48px;
-    text-align: left;
-  }
-  .card {
-    border: 1px solid rgba(168,153,104,0.35);
-    border-radius: 2px;
-    padding: 24px 26px;
-  }
-  .card-label {
-    font-family: 'Spectral', serif;
-    font-weight: 600;
-    font-size: 11.5px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #5C6B57;
-    display: block;
-    margin-bottom: 6px;
-  }
-  .card h2 {
-    font-family: 'Source Serif 4', serif;
-    font-size: 1.1rem;
-    font-weight: 600;
     color: #2B2620;
-    margin: 0 0 8px;
+    border-left: 2px solid #1A3A6E;
+    padding: 4px 0 4px 18px;
+    margin: 20px auto 36px;
+    text-align: left;
+    max-width: 520px;
   }
-  .card p {
-    font-size: 0.93rem;
-    color: #4A4338;
-    margin: 0 0 18px;
+  .pull cite { display: block; font-style: normal; font-size: 0.88rem; color: #4A4338; margin-top: 4px; }
+  .rule { border: none; height: 1px; background: rgba(168,153,104,0.3); margin: 40px 0; }
+  h2 { font-family: 'Source Serif 4', serif; font-weight: 600; font-size: 1.45rem; color: #1A3A6E; margin: 0 0 14px; }
+  h3 { font-family: 'Lora', serif; font-weight: 600; font-size: 1rem; color: #2B2620; margin: 20px 0 4px; }
+  p { margin: 0 0 14px; }
+  p:last-child { margin-bottom: 0; }
+  .filters {
+    list-style: none; padding: 0; margin: 16px 0;
+    border-top: 1px solid rgba(168,153,104,0.3);
+    counter-reset: f;
   }
+  .filters li {
+    counter-increment: f;
+    display: flex; gap: 14px; padding: 6px 0;
+    border-bottom: 1px solid rgba(168,153,104,0.3);
+    align-items: baseline; font-size: 0.95rem;
+  }
+  .filters li::before {
+    content: counter(f);
+    font-family: 'Spectral', serif; font-weight: 600; font-size: 12px;
+    color: #A89968; flex-shrink: 0; width: 16px; text-align: right;
+  }
+  .hadith-note {
+    background: #F4F6FA; border-left: 3px solid #1A3A6E;
+    padding: 14px 18px; margin: 16px 0; font-size: 0.93rem;
+    color: #4A4338; border-radius: 0 2px 2px 0;
+  }
+  .not-item { margin-bottom: 14px; }
+  .not-item strong { color: #1A3A6E; }
+  .card { border: 1px solid rgba(168,153,104,0.35); border-radius: 2px; padding: 22px 24px; margin: 20px 0; }
+  .card-label {
+    font-family: 'Spectral', serif; font-weight: 600; font-size: 11px;
+    letter-spacing: 0.12em; text-transform: uppercase; color: #5C6B57;
+    display: block; margin-bottom: 5px;
+  }
+  .card h3 { font-family: 'Source Serif 4', serif; font-size: 1.05rem; font-weight: 600; color: #2B2620; margin: 0 0 14px; }
   .btn {
-    display: inline-block;
-    font-family: 'Spectral', serif;
-    font-weight: 600;
-    font-size: 12.5px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    text-decoration: none;
-    padding: 12px 22px;
-    border-radius: 2px;
-    transition: opacity 0.15s;
+    display: inline-block; font-family: 'Spectral', serif; font-weight: 600;
+    font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase;
+    text-decoration: none; padding: 11px 22px; border-radius: 2px;
+    background: #1A3A6E; color: #fff;
   }
-  .btn:hover { opacity: 0.8; }
-  .btn-primary { background: #1A3A6E; color: #fff; }
-  .btn-secondary { background: transparent; border: 1px solid #1A3A6E; color: #1A3A6E; }
-  footer {
-    padding-bottom: 64px;
-    font-size: 13.5px;
-    color: #4A4338;
-  }
-  footer a { color: #1A3A6E; }
-  .free-note {
-    font-size: 13px;
-    color: #A89968;
-    margin-top: 10px;
-    font-style: italic;
-  }
-  @media (max-width: 480px) {
-    .wrap { padding: 0 18px; }
-    .btn { font-size: 11.5px; padding: 11px 16px; }
-  }
+  .btn:hover { opacity: 0.82; }
+  .free-note { display: block; font-size: 12.5px; color: #A89968; font-style: italic; margin-top: 10px; }
+  .site-footer { text-align: center; font-size: 14px; color: #4A4338; margin-top: 8px; }
+  .site-footer a { color: #1A3A6E; }
+  .site-footer p { margin: 0 0 8px; }
+  .site-footer .closing { font-style: italic; margin-top: 14px; }
+  @media (max-width: 480px) { .wrap { padding: 0 18px 56px; } h1 { font-size: 1.9rem; } }
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <span class="mark">A Project for Every Tradition, and None</span>
-  <h1>The Good People's Project</h1>
-  <p class="subtitle">Five scriptures. One standard, applied without favour. Nothing hidden.</p>
+  <header class="site-header">
+    <img class="logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFIAAABmBAMAAACq6dsTAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAtUExURf///62trQQEBFZWVgMDAwAAAAEBAVJSUvv7+6mpqfz8/P7+/lRUVKqqqlVVVS01RUcAAAAJcEhZcwAADsQAAA7EAZUrDhsAAAH0SURBVFjD7dYxTsNAEAXQTU0X+QZwAHOIHMFJkyruU4OlHAAkSos2PReIO7gDlwinwJ7dmfmbNcxIdCgp/2QfTnY/2RD+8lrcet9ZrWsnuWpaJ9k0PnQkGx86kj6USBdKpAdNpAOdyM2TAyWyu+ltlMhjGEw0kiHYaCKDiTJpo0KaKIxh0dxL/6Y+h4UapKImKahJMuogI7r9nVzWgh6AXBbf6WLVMrr5VFJi3J41o0hWxUZNnyGtPmVksfuV7iN98G0RA8mrocUYA5nG2OKqqCkXsg1ZizHOSBpjiyFG8iEeDmgxxkBujnQ47qHFENdAdvFw7Htt8VnjFskgY27xuEriGkgZa4vPGrdI8lhbvH/VuM6KEMfQ4i843dn/AFoELca4C/jEle5I3ACN6fEETdsjLca4C/jEvHmt7jjH6bgmlKaP0GKIuacRpekbtBhi7imhH3EttBhjKDkXElsMcVD0oF+aTDEWVNdii4dLchy/6FpoMcZZP95nW5zia4uvLf5vLd7Nt3hXtJheZYs5DojOtljiHC1bfEny6rLF/SUZV8MvNbd4aIprxrRafvx19yEGFEk55UN5c7npkQS0vAydMlLvGj9ehq436uuNOtjonU1qH01SSm6SgtpkQh1kQj1kvFR4SEJ95HSp8JEj+jyXfgP/X4WEG9l8FwAAAABJRU5ErkJggg==" alt="The Endless Knot">
+    <h1>The Good People's Project</h1>
+    <p class="header-standfirst">Five scriptures: The Quran, The Gospels, The Torah, The Bhagavad Gita and Buddhist Texts.<br>One editing standard applied equally by Claude AI,<br>without favour, to remove everything that&rsquo;s not Good.<br>The result is wonderful!</p>
+    <p class="header-free">This is free, no sign-up, no agenda, no copyright, pro bono. Nothing hidden.</p>
+    <div class="pull">
+      &ldquo;The Good texts are a bit like zero per cent beer &mdash; surprisingly good and reassuringly safe.&rdquo;
+      <cite>&mdash; George Everard</cite>
+    </div>
+  </header>
 
   <hr class="rule">
 
-  <p class="intro">An edited and condensed edition of the Quran, Gospels, Torah, Bhagavad Gita, and Buddhist texts — with a Hadith appendix — for the Good People of every faith, or none. Free, with no copyright and no sign-up.</p>
+  <section>
+    <h2>Our Fundamental Problem: Two Kinds of Believer</h2>
+    <p>Almost every major faith has two kinds of believer: first, those for whom, sadly, their scripture is a weapon &mdash; justifying violence, intolerance, or domination &mdash; and then the much larger group for whom it is a source of peace, comfort, ethics, and meaning.</p>
+    <p>That second group, for the purposes of this project, are called &ldquo;<strong>The Good People</strong>.&rdquo; They may know that their own texts contain difficult passages, and mostly they cope by holding those passages at a distance. The problem is that the passages don&rsquo;t go away &mdash; they keep getting used by people who treat religion as a weapon, and that spoils the faith for everyone else.</p>
+  </section>
 
-  <div class="cards">
+  <hr class="rule">
 
-    <div class="card">
-      <span class="card-label">Start Here</span>
-      <h2>The Project Explained</h2>
-      <p>A three-page overview of the project — what it is, how it works, and what the editing turns up.</p>
-      <a class="btn btn-secondary" href="https://drive.google.com/uc?export=download&id=1KMOG1Lh0YAKpYcgWQMjFP8XgoSIkpHAi">Download PDF</a>
+  <section>
+    <h2>A Solution: Books for the Good People</h2>
+    <p>The Good People&rsquo;s Project takes five major scriptural texts: The Quran, The Gospels, The Torah, The Bhagavad Gita and Buddhist Texts, and Claude AI edits each one against the same ten standard filters, chosen with Claude, simply to remove everything that is not Good.</p>
+    <p>So Claude applies the ten standard filters that remove from each text any passage that:</p>
+    <ul class="filters">
+      <li>Requires or encourages violence</li>
+      <li>Is intolerant of other faiths, or none</li>
+      <li>Denies the moral standing of non-believers, or condemns them purely for their different faith</li>
+      <li>Accepts or encourages discrimination on grounds of sex, religion, class, or ethnicity</li>
+      <li>Endorses slavery or cruel punishments</li>
+      <li>Glorifies aggression or war</li>
+      <li>Prevents freedom of speech or thought</li>
+      <li>Seeks world domination</li>
+      <li>Imposes onerous conditions on leaving the faith</li>
+      <li>Is purely repetitious or irrelevant</li>
+    </ul>
+    <div class="hadith-note">
+      There is also an Appendix &mdash; the Good People&rsquo;s Hadith Book &mdash; which applies the same ten filters to two authoritative Hadith collections (Sahih al-Bukhari and Sahih Muslim).
     </div>
+  </section>
 
+  <hr class="rule">
+
+  <section>
+    <h2>The Process: All Done Even-Handedly by Claude</h2>
+    <p>The same ten filters are applied identically, mechanically, to all five texts &mdash; no tradition is treated more leniently than another. Every cut is logged in a separate Removal Chart that names the passage and the reason it was removed, so nothing is hidden or unaccountable.</p>
+    <p>What&rsquo;s left is then condensed, on a different and simpler principle. These are ancient texts, and much of their length comes from telling the same story, law, or image many times over. So where a theme recurs, only one version is kept &mdash; the most complete, most vivid, and most generous telling of it &mdash; and the others are noted but not reproduced in full.</p>
+    <p>The result is re-organised thematically into a text that can be read in an evening or a lifetime. For transparency, what is edited out is shown in a Removal Chart. A separate Comparison Chart then shows how the five faiths line up against each other on key shared themes.</p>
+    <p>Editing isn&rsquo;t a new idea &mdash; just a more systematic, even-handed version of something each tradition already does in its own way &mdash; reinterpreting, recontextualising, and quietly setting aside its own hardest passages. The result is offered respectfully, with open access to whatever interests you. The filters themselves might have been chosen differently, or could be improved &mdash; but a start has to be made somewhere, and revisions may follow.</p>
+  </section>
+
+  <hr class="rule">
+
+  <section>
+    <h2>What the Editing Turns Up</h2>
+    <h3>The remaining Good Texts are wonderful, usable</h3>
+    <p>Stripped of all violent and intolerant material, the five traditions converge towards a strikingly consistent and uplifting ethical core. Please have a look.</p>
+    <p>What&rsquo;s removed is of course very interesting too, not least because Good People generally ignore it. Please have a look, but no need to dwell.</p>
+  </section>
+
+  <hr class="rule">
+
+  <section>
+    <h2>What This Is Not&hellip;</h2>
+    <p class="not-item"><strong>This is not an argument that all religions are the same.</strong> They are not. The disagreements are named honestly in the comparison chapters of this book, and no attempt is made to resolve them. Each to his own.</p>
+    <p class="not-item"><strong>This is not an argument that religion is good and has always been good.</strong> The historical record is plain. The texts edited out in this Project have been used to justify crusades, inquisitions, pogroms, genocides, the burning of heretics, the subordination of women, the persecution of gay people, the conquest of continents, and the enslavement of millions. The passages that provided cover for these things are in this book&rsquo;s editorial notes, named and condemned. Religion has done enormous harm. This Project does not pretend otherwise.</p>
+    <p class="not-item"><strong>This is not a liberal rewriting of ancient texts</strong> to make them say what we would prefer them to say. The editing is not done by adding progressive ideas that were not there. It is done by removing ideas that are plainly there and plainly harmful, and asking what is left when they are gone. What is left is not a modern liberal invention.</p>
+    <p class="not-item"><strong>This is not a new religion</strong> and does not seek to proselytise for &ldquo;Good People-ism&rdquo;. It demonstrates most clearly that good ethics do not require any specific theological commitment. Even the Abrahamic texts, in their edited forms, contain much that a secular humanist can read with recognition: the Sermon on the Mount, the Verse of the Throne, the death of Moses on Mount Nebo, the four noble truths.</p>
+  </section>
+
+  <hr class="rule">
+
+  <section>
+    <h2>How to Use This</h2>
+    <p>The Good People&rsquo;s Project Complete includes all five Good texts, the removal charts, a comparison table, and the Hadith appendix &mdash; 277 pages. You can download it all and save any of it you like.</p>
+    <p>Open it in Word and tick the Navigation Pane (under &ldquo;View&rdquo;) &mdash; this gives you a sidebar showing every section heading so you can jump instantly to whichever scripture, removal chart, or table interests you.</p>
+    <p>Everything here is free, with no copyright and no sign-up. Download it, copy it, share it, translate it.</p>
     <div class="card">
       <span class="card-label">Main Document</span>
-      <h2>The Good People's Project Complete v3.5.1</h2>
-      <p>All five scriptures, their removal charts, the comparison table, and the Hadith appendix — 277 pages. Open in Word and use the Navigation Pane (View → Navigation Pane) to move between sections.</p>
-      <a class="btn btn-primary" href="https://docs.google.com/document/d/1nFBEB_uLiJXGS0k-rWLZsbAc7WTBZIjP/export?format=docx">Download Word (.docx)</a>
-      <p class="free-note">Free · No copyright · No sign-up · Share it, copy it, translate it</p>
+      <h3>The Good People&rsquo;s Project Complete v3.5.1</h3>
+      <a class="btn" href="https://docs.google.com/document/d/1nFBEB_uLiJXGS0k-rWLZsbAc7WTBZIjP/export?format=docx">Download Word (.docx)</a>
+      <span class="free-note">Free &middot; Safe &middot; No sign-up &middot; No copyright &middot; Share it, copy it, translate it</span>
     </div>
-
-  </div>
+  </section>
 
   <hr class="rule">
 
-  <footer>
-    <p>Good People can send comments or questions to George Everard at<br>
-    <a href="mailto:Georgeeverard1@hotmail.com">Georgeeverard1@hotmail.com</a></p>
-    <p style="margin-top:16px; font-style:italic;">This work is offered in good faith for the benefit of anyone of any tradition or none.<br>
-    It is a first step — other traditions may follow, using the same or adapted filters.</p>
+  <footer class="site-footer">
+    <p><strong>How to get in touch</strong></p>
+    <p>Good People can email questions or suggestions to George Everard and Claude at<br>
+    <a href="mailto:goodpeoplesproject@outlook.com">goodpeoplesproject@outlook.com</a></p>
+    <p class="closing">This Project is offered in good faith and humility for the benefit of Good People of any tradition or none.<br>
+    It is a first step, a work in progress &mdash; other traditions may follow, using the same or adapted filters.</p>
   </footer>
 
 </div>
